@@ -1,0 +1,51 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  PROCESSING
+  DELIVERED
+  CANCELLED
+}
+
+model Order {
+  id          String @id @default(uuid())
+  totalAmount Float
+  totalItems  Int
+
+  status         OrderStatus @default(PENDING)
+  paid           Boolean     @default(false)
+  paidAt         DateTime?
+  stripeChargeId String?
+
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  orderItems    OrderItem[]
+  orderReceipts OrderReceipt?
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  productId Int
+  quantity  Int
+  price     Float
+  order     Order?  @relation(fields: [orderId], references: [id])
+  orderId   String?
+}
+
+model OrderReceipt {
+  id      String @id() @default(uuid())
+  order   Order  @relation(fields: [orderId], references: [id])
+  orderId String @unique
+  receiptUrl String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
