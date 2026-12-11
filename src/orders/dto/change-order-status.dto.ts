@@ -1,6 +1,6 @@
 import { IsEnum, IsUUID } from 'class-validator';
 import { OrderStatusList } from '../enum/order.enum';
-import { OrderStatus } from 'src/generated/prisma/enums';
+import { OrderStatus } from '../../generated/prisma/enums';
 
 export class ChangeOrderStatusDto {
   @IsUUID(4)

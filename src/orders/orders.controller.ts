@@ -1,8 +1,13 @@
-import { Controller, ParseUUIDPipe } from '@nestjs/common';
+import { Controller } from '@nestjs/common';
 import { EventPattern, MessagePattern, Payload } from '@nestjs/microservices';
 import { OrdersService } from './orders.service';
-import { CreateOrderDto } from './dto/create-order.dto';
-import { ChangeOrderStatusDto, OrderPaginationDto, PaidOrderDto } from './dto';
+import {
+  ChangeOrderStatusDto,
+  CreateOrderDto,
+  FindOrderDto,
+  OrderPaginationDto,
+  PaidOrderDto,
+} from './dto';
 
 @Controller()
 export class OrdersController {
@@ -21,14 +26,20 @@ export class OrdersController {
   }
 
   @MessagePattern('findOneOrder')
-  findOne(@Payload('id', ParseUUIDPipe) id: string) {
-    return this.ordersService.findOne(id);
+  findOne(@Payload() findOrderDto: FindOrderDto) {
+    return this.ordersService.findOne(findOrderDto);
+  }
+
+  @MessagePattern('payOrder')
+  payOrder(@Payload() findOrderDto: FindOrderDto) {
+    return this.ordersService.retryPayment(findOrderDto);
   }
 
   @MessagePattern('changeOrderStatus')
   changeOrderStatus(@Payload() changeOrderStatusDto: ChangeOrderStatusDto) {
     return this.ordersService.changeStatus(changeOrderStatusDto);
   }
+
   @EventPattern('payment.succeeded')
   paidOrder(@Payload() paidOrderDto: PaidOrderDto) {
     return this.ordersService.paidOrder(paidOrderDto);

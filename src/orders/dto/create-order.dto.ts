@@ -1,29 +1,35 @@
-import { ArrayMinSize, IsArray, ValidateNested } from 'class-validator';
-import { OrderItemDto } from './order-item.dto';
+import {
+  ArrayMinSize,
+  IsArray,
+  IsEmail,
+  IsOptional,
+  IsString,
+  MaxLength,
+  MinLength,
+  ValidateNested,
+} from 'class-validator';
 import { Type } from 'class-transformer';
+import { OrderItemDto } from './order-item.dto';
 
 export class CreateOrderDto {
+  @IsString()
+  userId!: string;
+
+  @IsEmail()
+  userEmail!: string;
+
+  @IsString()
+  @MinLength(5)
+  shippingAddress!: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  notes?: string;
+
   @IsArray()
   @ArrayMinSize(1)
   @ValidateNested({ each: true })
   @Type(() => OrderItemDto)
   items!: OrderItemDto[];
-  /* @IsNumber()
-  @IsPositive()
-  totalAmount!: number;
-
-  @IsNumber()
-  @IsPositive()
-  totalItems!: number;
-
-  @IsEnum(OrderStatusList, {
-    // .join(', ') junta los elementos del array con una coma y elimina el error ts
-    message: `Possible status values are ${OrderStatusList.join(', ')}`,
-  })
-  @IsOptional()
-  status: OrderStatus = OrderStatus.PENDING; // Aquí se usa correctamente el objeto
-
-  @IsBoolean()
-  @IsOptional()
-  paid: boolean = false; */
 }

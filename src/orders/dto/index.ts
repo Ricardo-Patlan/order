@@ -4,3 +4,4 @@ export * from './change-order-status.dto';
 export * from './order-pagination.dto';
 export * from './order-item.dto';
 export * from './paid-order.dto';
+export * from './find-order.dto';

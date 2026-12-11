@@ -1,15 +1,19 @@
-import { OrderStatus } from 'src/generated/prisma/enums';
+import { OrderStatus } from '../../generated/prisma/enums';
 
-export interface OrderWithProducts {
+export interface OrderWithBooks {
   orderItems: {
-    name: string;
-    productId: number;
+    bookId: number;
+    title: string;
     quantity: number;
     price: number;
   }[];
   id: string;
   totalAmount: number;
   totalItems: number;
+  userId: string;
+  userEmail: string;
+  shippingAddress: string;
+  notes: string | null;
   status: OrderStatus;
   paid: boolean;
   paidAt: Date | null;

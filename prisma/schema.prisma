@@ -21,6 +21,11 @@ model Order {
   totalAmount Float
   totalItems  Int
 
+  userId          String
+  userEmail       String
+  shippingAddress String
+  notes           String?
+
   status         OrderStatus @default(PENDING)
   paid           Boolean     @default(false)
   paidAt         DateTime?
@@ -30,22 +35,25 @@ model Order {
   updatedAt     DateTime       @updatedAt
   orderItems    OrderItem[]
   orderReceipts OrderReceipt?
+
+  @@index([userId])
 }
 
 model OrderItem {
-  id        String  @id @default(uuid())
-  productId Int
-  quantity  Int
-  price     Float
-  order     Order?  @relation(fields: [orderId], references: [id])
-  orderId   String?
+  id       String  @id @default(uuid())
+  bookId   Int
+  title    String
+  quantity Int
+  price    Float
+  order    Order?  @relation(fields: [orderId], references: [id])
+  orderId  String?
 }
 
 model OrderReceipt {
-  id      String @id() @default(uuid())
-  order   Order  @relation(fields: [orderId], references: [id])
-  orderId String @unique
+  id         String   @id() @default(uuid())
+  order      Order    @relation(fields: [orderId], references: [id])
+  orderId    String   @unique
   receiptUrl String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
